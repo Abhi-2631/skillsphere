@@ -1,3 +1,15 @@
+
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+
+export function getWsUrl(path) {
+  if (API_BASE_URL) {
+    return `${API_BASE_URL.replace(/^http/, 'ws')}${path}`;
+  }
+  const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${proto}//${window.location.host}${path}`;
+}
+
+
 const TOKEN_KEY = 'skillsphere_jwt';
 export const UNAUTHORIZED_EVENT = 'skillsphere:unauthorized';
 
@@ -25,7 +37,7 @@ async function apiFetch(path, options = {}) {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(options.headers || {}),
   };
-  const res = await fetch(`/api${path}`, { ...options, headers });
+  const res = await fetch(`${API_BASE_URL}/api${path}`, { ...options, headers });
   const data = res.status === 204 ? null : await res.json().catch(() => ({}));
   if (res.status === 401 && !path.startsWith('/auth/')) {
     setToken('');

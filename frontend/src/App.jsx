@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {Eye , EyeOff,} from 'lucide-react';
-import { authApi, profileApi, discoverApi, eventsApi, teamsApi, projectsApi, communitiesApi, messagesApi, getToken, setToken, UNAUTHORIZED_EVENT } from './api/client';
+import { API_BASE_URL, getWsUrl, authApi, profileApi, discoverApi, eventsApi, teamsApi, projectsApi, communitiesApi, messagesApi, getToken, setToken, UNAUTHORIZED_EVENT } from './api/client';
+
 import {
   Compass,
   Calendar,
@@ -356,8 +357,7 @@ export default function App() {
       if (disposed) return;
       const token = getToken();
       if (!token) return;
-      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const wsUrl = `${proto}//${window.location.host}/api/ws/chat`;
+      const wsUrl = getWsUrl('/api/ws/chat');
       try {
         socket = new WebSocket(wsUrl);
         socket.onopen = () => {
@@ -396,7 +396,7 @@ export default function App() {
             const existsInState = chatsRef.current.some((c) => c.id === data.conversationId);
 
                if (data.type === 'TEAM_UPDATE') {
-              const res = await fetch('/api/teams', {
+              const res = await fetch(`${API_BASE_URL}/api/teams`, {
                 headers: { Authorization: `Bearer ${getToken()}` },
               });
               if (res.ok) {
@@ -529,7 +529,7 @@ export default function App() {
     if (!studentId) return;
     setLoadingProfile(true);
     try {
-      const res = await fetch(`/api/profile/me/student/${studentId}`, {
+      const res = await fetch(`${API_BASE_URL}/api/profile/me/student/${studentId}`, {
         headers: { Authorization: `Bearer ${getToken()}` },
       });
       if (!res.ok) throw new Error('Failed to load profile');
@@ -949,7 +949,7 @@ export default function App() {
 
     try {
       if (editingTeamId) {
-        const res = await fetch(`/api/teams/${editingTeamId}`, {
+        const res = await fetch(`${API_BASE_URL}/api/teams/${editingTeamId}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
