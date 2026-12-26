@@ -1,0 +1,21 @@
+# Dependencies & Builds
+node_modules/
+dist/
+backend/target/
+
+# Environment & Secret Files
+.env
+.env.*
+!.env.example
+*.local
+application-local.yml
+application-local.properties
+
+# Logs
+*.log
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

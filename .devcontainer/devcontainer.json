@@ -1,0 +1,29 @@
+{
+  "name": "SkillSphere Full-Stack",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "17",
+      "installMaven": "true"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [5173, 8080, 3000, 5432],
+  "portsAttributes": {
+    "5173": { "label": "SkillSphere Vite Dev UI" },
+    "8080": { "label": "SkillSphere Spring Boot API" },
+    "3000": { "label": "SkillSphere Docker UI" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "dbaeumer.vscode-eslint",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  }
+}
