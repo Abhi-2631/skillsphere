@@ -121,7 +121,7 @@ export default function App() {
   const [authMode, setAuthMode] = useState('login');
   const [authError, setAuthError] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [editingTeamId, setEditingTeamId] = use9999999999999999999999999State(null);
+  const [editingTeamId, setEditingTeamId] = useState(null);
   const [authForm, setAuthForm] = useState({
     name: '',
     email: '',
