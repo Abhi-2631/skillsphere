@@ -1,13 +1,13 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
   forward-headers-strategy: framework
 
 spring:
   application:
     name: skillsphere-backend
   datasource:
-    url: jdbc:postgresql://localhost:5432/skillsphere
-    username: postgres
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/skillsphere}
+    username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD}
   jpa:
     hibernate:
